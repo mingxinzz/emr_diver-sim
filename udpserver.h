@@ -20,6 +20,7 @@ public:
 private slots:
     void handleDatagramReceived(const QByteArray &datagram, const QHostAddress &sender, quint16 senderPort);
 
+private:
     quint16 port;
     QString ip;
 
