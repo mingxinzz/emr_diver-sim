@@ -4,10 +4,10 @@
 PacketBaseTester::PacketBaseTester(QObject *parent) : QObject(parent)
 {
     client = new UdpClient(this, 1122);
-    server = new UdpServer(this, 1122);
+    // server = new UdpServer(this, 1122);
 
     client->start();
-    server->start();
+    // server->start();
 }
 
 bool PacketBaseTester::readFromFile(QString path)
