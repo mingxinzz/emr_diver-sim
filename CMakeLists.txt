@@ -11,7 +11,7 @@ qt_add_executable(diver-sim
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
-    diverpospacket.h diverpospacket.cpp
+    diverpospacketlist.h diverpospacketlist.cpp
     rovpospacket.h rovpospacket.cpp
     packetbase.h packetbase.cpp
     packetbasetester.h packetbasetester.cpp
@@ -19,6 +19,7 @@ qt_add_executable(diver-sim
     udpserverthread.h udpserverthread.cpp
     udpclient.h udpclient.cpp
     udpserver.h udpserver.cpp
+    diverpospacketmodel.h diverpospacketmodel.cpp
 )
 
 target_link_libraries(diver-sim

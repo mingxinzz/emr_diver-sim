@@ -19,6 +19,7 @@ public:
 
     // 经纬度的精度
     const static int BASE_METRIC = 10000000;
+    const static int DEPTH_METRIC = 100;
 
     // 经度的范围
     enum LONGITUDE_RANGE {
@@ -52,6 +53,22 @@ public:
 
     void setCoordinate(unsigned int longitude, unsigned int latitude);
     void setDepth(SHORT depth);
+    void setId(SHORT id);
+    void setCount(int count);
+    void setTotal(int total);
+
+    SHORT getId() const;
+    QString getCoordinate() const;
+    unsigned int getLongitude() const;
+    unsigned int getLatitude() const;
+
+    SHORT getDepth() const;
+
+    int getCount() const;
+
+    int getTotal() const;
+
+    int getInterval() const;
 
     void resetData();
 
@@ -79,6 +96,12 @@ protected:
 
         //校验和, 默认为0x00
     BYTE checksum;
+
+    int count;
+
+    int total;
+
+    int interval;
 
 private:
     bool isValidCoord(UINT longitude, UINT latitude);
