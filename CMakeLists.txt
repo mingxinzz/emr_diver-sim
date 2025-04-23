@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(diver-sim LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
 
 qt_standard_project_setup()
 
@@ -15,12 +15,17 @@ qt_add_executable(diver-sim
     rovpospacket.h rovpospacket.cpp
     packetbase.h packetbase.cpp
     packetbasetester.h packetbasetester.cpp
+    udpclientthread.h udpclientthread.cpp
+    udpserverthread.h udpserverthread.cpp
+    udpclient.h udpclient.cpp
+    udpserver.h udpserver.cpp
 )
 
 target_link_libraries(diver-sim
     PRIVATE
         Qt::Core
         Qt::Widgets
+        Qt6::Network
 )
 
 include(GNUInstallDirs)

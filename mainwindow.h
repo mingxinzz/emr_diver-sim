@@ -3,6 +3,9 @@
 
 #include <QMainWindow>
 
+#include "udpclient.h"
+#include "udpserver.h"
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -19,5 +22,8 @@ public:
 
 private:
     Ui::MainWindow *ui;
+
+    UdpServer *server;
+    UdpClient *client;
 };
 #endif // MAINWINDOW_H

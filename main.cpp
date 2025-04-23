@@ -15,6 +15,7 @@ int main(int argc, char *argv[])
     tester.encodePacket();
 
     tester.decodePacket();
+    tester.sendPacket();
 
     return a.exec();
 }
