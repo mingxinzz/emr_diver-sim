@@ -3,10 +3,10 @@
 
 #include "packetbase.h"
 
-class RovPosPacket: public PacketBase
+class RovPosPacketList
 {
 public:
-    RovPosPacket();
+    RovPosPacketList();
 };
 
 #endif // ROVPOSPACKET_H

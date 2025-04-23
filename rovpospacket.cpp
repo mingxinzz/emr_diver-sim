@@ -1,3 +1,3 @@
 #include "rovpospacket.h"
 
-RovPosPacket::RovPosPacket() {}
+RovPosPacketList::RovPosPacketList() {}

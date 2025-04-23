@@ -5,6 +5,10 @@ PacketBase::PacketBase() {
     head[1] = 0xBC;
 
     checksum = 0x00;
+
+    count = 0;
+    total = 0;
+    interval = 1000;
 }
 
 QString PacketBase::decode(QByteArray rawData)
@@ -82,6 +86,61 @@ void PacketBase::setDepth(SHORT depth)
     if (isValidDepth(depth)) {
         this->depth = depth;
     }
+}
+
+void PacketBase::setId(SHORT id)
+{
+    this->id = id;
+}
+
+void PacketBase::setCount(int count)
+{
+    this->count = count;
+}
+
+void PacketBase::setTotal(int total)
+{
+    this->total = total;
+}
+
+SHORT PacketBase::getId() const
+{
+    return id;
+}
+
+QString PacketBase::getCoordinate() const
+{
+    return QString("(%1,%2)").arg(longitude).arg(latitude);
+}
+
+unsigned int PacketBase::getLongitude() const
+{
+    return longitude;
+}
+
+unsigned int PacketBase::getLatitude() const
+{
+    return latitude;
+}
+
+SHORT PacketBase::getDepth() const
+{
+    return depth;
+}
+
+int PacketBase::getCount() const
+{
+    return count;
+}
+
+int PacketBase::getTotal() const
+{
+    return total;
+}
+
+int PacketBase::getInterval() const
+{
+    return interval;
 }
 
 void PacketBase::resetData()
