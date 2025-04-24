@@ -29,6 +29,7 @@ qt_add_executable(diver-sim
     networkconfigdialog.h networkconfigdialog.cpp networkconfigdialog.ui
 
 
+
 )
 
 target_link_libraries(diver-sim

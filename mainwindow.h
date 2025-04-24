@@ -73,6 +73,11 @@ private:
     QAction *loadRovDirAction;
     QAction *loadRovFileAction;
 
+    QMenu *settingMenu;
+    QAction *traceDockWidgetToggleAction;
+    QAction *logDockWidgetToggleAction;
+    QAction *networkConfigAction;
+
     UdpServer *server;
     UdpClient *client;
 

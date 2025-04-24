@@ -7,7 +7,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    udpEndPointLabel = new QLabel(tr("UDP服务器信息 : %1:%2\t并发线程数 : %3")
+    udpEndPointLabel = new QLabel(tr("UDP服务器信息 : %1:%2\t并发线程数 : %3\t")
                                       .arg(udpServerIp).arg(udpServerPort)
                                       .arg(threadNum));
     statusBar()->addPermanentWidget(udpEndPointLabel);
@@ -59,6 +59,18 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(networkConfigDialog, &NetworkConfigDialog::updEndPointChanged,
             this, &MainWindow::setUdpEndPoint);
+
+    settingMenu = new QMenu(tr("设置"));
+    traceDockWidgetToggleAction = ui->traceParamDockWidget->toggleViewAction();
+    logDockWidgetToggleAction = ui->logDockWidget->toggleViewAction();
+    networkConfigAction = new QAction(tr("网络设置"), settingMenu);
+
+    settingMenu->addAction(traceDockWidgetToggleAction);
+    settingMenu->addAction(logDockWidgetToggleAction);
+    settingMenu->addAction(networkConfigAction);
+
+    connect(networkConfigAction, &QAction::triggered, this, &MainWindow::on_actionNetworkSetting_triggered);
+    menuBar()->addMenu(settingMenu);
 }
 
 MainWindow::~MainWindow()
@@ -75,6 +87,8 @@ void MainWindow::setUdpEndPoint(QString ip, unsigned int port, unsigned int thre
     udpEndPointLabel->setText(tr("UDP服务器信息 : %1:%2\t并发线程数 : %3")
                                       .arg(udpServerIp).arg(udpServerPort)
                                       .arg(threadNum));
+
+    statusBar()->showMessage(tr("UDP服务器信息设置成功."), 0);
 }
 
 void MainWindow::initPacketsListTableView()
@@ -222,4 +236,3 @@ void MainWindow::on_actionNetworkSetting_triggered()
     networkConfigDialog->setUdpEndPoint(udpServerIp, udpServerPort, threadNum);
     networkConfigDialog->exec();
 }
-

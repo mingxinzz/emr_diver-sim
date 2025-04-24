@@ -1,5 +1,5 @@
 *{
-    font: 12pt "方正宋体S-超大字符集";
+    font: 14pt "方正宋体S-超大字符集";
     color: rgb(255, 255, 255);
     background-color: rgb(36, 41, 47);
 }
@@ -54,6 +54,7 @@ QLabel#lab_statusTitle
 QGroupBox
 {
     background-color: rgb(32, 41, 47);
+    border-radius: 2px;
     border: 1px solid gray;
     margin-top:0.5em;
 }
@@ -93,12 +94,6 @@ QPushButton:hover
     background-color: rgb(15, 139, 233);
 }
 
-QComboBox
-{
-    min-height: 20px;
-    border: 1px solid gray;
-    min-width: 40px
-}
 
 QTableView, QTableWidget
 {
@@ -152,6 +147,22 @@ QLineEdit#packetSearchLineEdit
     max-height: 30px;
 }
 
+QLineEdit
+{
+    border: 1px solid gray;
+    border-radius: 2px;
+    min-height: 21px;
+    max-height: 30px;
+}
+
+QComboBox
+{
+    border: 1px solid gray;
+    border-radius: 2px;
+    min-height: 21px;
+    min-width: 48px;
+}
+
 QCheckBox::indicator:unchecked
 {
     image:url(":/img/icon_unchecked@1x");
@@ -200,7 +211,7 @@ QTabBar::tab {
         background-color: rgb(51, 60, 71);
         border: 0px solid transparent;
         border-bottom: 2px solid transparent;
-        color: rgb(8, 177, 250);
+        color: #FFFFFF;
         padding-left: 10px;
         height: 25px;
         padding-right: 10px;
@@ -220,5 +231,22 @@ QTabBar::tab:selected {
         border: 0px solid transparent;
         border-top: none;
         border-bottom: 2px solid rgb(8, 177, 250);
-        color: #FFFFFF;
+        color: rgb(8, 177, 250);
+}
+
+QDockWidget::title {
+        background-color: rgb(51, 60, 71);
+        border-bottom: 2px solid rgb(8, 177, 250);
+        padding-top: 8px;
+        padding-left: 30px;
+        color: rgb(8, 177, 250);
+}
+
+QDockWidget#logDockWidget::title {
+        color: rgb(8, 177, 250);
+        background-color: rgb(51, 60, 71);
+        border-bottom: 2px solid rgb(8, 177, 250);
+        height: 20px;
+        padding-top: 8px;
+        padding-left: 30px;
 }
