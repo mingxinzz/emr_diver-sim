@@ -7,6 +7,11 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    udpEndPointLabel = new QLabel(tr("UDP服务器信息 : %1:%2\t并发线程数 : %3")
+                                      .arg(udpServerIp).arg(udpServerPort)
+                                      .arg(threadNum));
+    statusBar()->addPermanentWidget(udpEndPointLabel);
+
     loadDiverMenu = new QMenu(ui->importDiverDataPushButton);
     loadDiverDirAction = new QAction(tr("导入目录"), loadDiverMenu);
     loadDiverFileAction = new QAction(tr("导入文件"), loadDiverMenu);
@@ -41,13 +46,35 @@ MainWindow::MainWindow(QWidget *parent)
     QIntValidator *validator = new QIntValidator(this);
     validator->setRange(1, 500);
 
+    QIntValidator *validator2 = new QIntValidator(this);
+    validator2->setRange(1, 10);
+
     ui->lineEditDiverNum->setValidator(validator);
+    ui->rovNumLineEdit->setValidator(validator2);
+
     ui->updateDiverDataPushButton->setEnabled(false);
+    ui->updateRovDataPushButton->setEnabled(false);
+
+    networkConfigDialog = new NetworkConfigDialog(this);
+
+    connect(networkConfigDialog, &NetworkConfigDialog::updEndPointChanged,
+            this, &MainWindow::setUdpEndPoint);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::setUdpEndPoint(QString ip, unsigned int port, unsigned int threadNum)
+{
+    this->udpServerIp = ip;
+    this->udpServerPort = port;
+    this->threadNum = threadNum;
+
+    udpEndPointLabel->setText(tr("UDP服务器信息 : %1:%2\t并发线程数 : %3")
+                                      .arg(udpServerIp).arg(udpServerPort)
+                                      .arg(threadNum));
 }
 
 void MainWindow::initPacketsListTableView()
@@ -184,5 +211,15 @@ void MainWindow::on_saveRovDataPushButton_clicked()
     if (rovPosPacketModel->save(path)) {
         statusBar()->showMessage(tr("成功保存Rov轨迹报文."), 0);
     }
+}
+
+void MainWindow::on_actionNetworkSetting_triggered()
+{
+    if (networkConfigDialog == nullptr) {
+        networkConfigDialog = new NetworkConfigDialog(this);
+    }
+
+    networkConfigDialog->setUdpEndPoint(udpServerIp, udpServerPort, threadNum);
+    networkConfigDialog->exec();
 }
 

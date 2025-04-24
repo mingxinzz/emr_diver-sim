@@ -25,6 +25,10 @@ qt_add_executable(diver-sim
 
     rovpospacketmodel.h rovpospacketmodel.cpp
     rc.qrc
+
+    networkconfigdialog.h networkconfigdialog.cpp networkconfigdialog.ui
+
+
 )
 
 target_link_libraries(diver-sim

@@ -75,9 +75,11 @@ QHeaderView::section
 
 QPushButton
 {
+    border-radius: 2px;
     background-color: rgb(10, 119, 183);
     min-height: 25px;
     max-height: 30px;
+    min-width: 80px;
 }
 
 QPushButton:disabled
@@ -89,6 +91,13 @@ QPushButton:disabled
 QPushButton:hover
 {
     background-color: rgb(15, 139, 233);
+}
+
+QComboBox
+{
+    min-height: 20px;
+    border: 1px solid gray;
+    min-width: 40px
 }
 
 QTableView, QTableWidget
