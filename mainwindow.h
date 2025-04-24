@@ -7,6 +7,7 @@
 #include "udpclient.h"
 #include "udpserver.h"
 #include "diverpospacketmodel.h"
+#include "rovpospacketmodel.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -32,21 +33,37 @@ private slots:
     void loadDiverPosPacketFromDir();
     void loadDiverPosPacketFromFile();
 
+    void loadRovPosPacketFromDir();
+    void loadRovPosPacketFromFile();
+
     void on_saveDiverDataPushButton_clicked();
+
+    void on_rovNumLineEdit_textChanged(const QString &arg1);
+
+    void on_updateRovDataPushButton_clicked();
+
+    void on_clearRovDataPushButton_clicked();
+
+    void on_saveRovDataPushButton_clicked();
 
 private:
     void initPacketsListTableView();
 
     Ui::MainWindow *ui;
 
-    QMenu *loadMenu;
-    QAction *loadDirAction;
-    QAction *loadFileAction;
+    QMenu *loadDiverMenu;
+    QAction *loadDiverDirAction;
+    QAction *loadDiverFileAction;
+
+    QMenu *loadRovMenu;
+    QAction *loadRovDirAction;
+    QAction *loadRovFileAction;
 
     UdpServer *server;
     UdpClient *client;
 
     DiverPosPacketModel *diverPosPacketModel;
+    RovPosPacketModel *rovPosPacketModel;
 
 };
 #endif // MAINWINDOW_H

@@ -4,9 +4,9 @@ const QString DiverPosPacketModel::columnHeaders[COLUMN_NUM] = {
       QObject::tr(""),
       QObject::tr("编号"),
       QObject::tr("起点经纬度"),
-      QObject::tr("起点深度(米)"),
+      QObject::tr("起点深度(m)"),
       QObject::tr("终点经纬度"),
-      QObject::tr("终点深度(米)"),
+      QObject::tr("终点深度(m)"),
       QObject::tr("发送次数"),
       QObject::tr("更新频率(ms)")
 };

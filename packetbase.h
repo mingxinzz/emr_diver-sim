@@ -19,7 +19,10 @@ public:
 
     // 经纬度的精度
     const static int BASE_METRIC = 10000000;
+    // 深度的精度
     const static int DEPTH_METRIC = 100;
+    // 温度的精度
+    const static int TEMPERATURE_METRIC = 10000;
 
     // 经度的范围
     enum LONGITUDE_RANGE {
@@ -61,6 +64,7 @@ public:
     QString getCoordinate() const;
     unsigned int getLongitude() const;
     unsigned int getLatitude() const;
+    SHORT getTemperature() const;
 
     SHORT getDepth() const;
 

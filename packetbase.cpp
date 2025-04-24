@@ -123,6 +123,11 @@ unsigned int PacketBase::getLatitude() const
     return latitude;
 }
 
+unsigned short PacketBase::getTemperature() const
+{
+    return temperature;
+}
+
 SHORT PacketBase::getDepth() const
 {
     return depth;

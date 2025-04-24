@@ -1,6 +1,6 @@
-#include "diverpospacketlist.h"
+#include "packetbaselist.h"
 
-DiverPosPacketList::DiverPosPacketList()
+PacketBaseList::PacketBaseList()
 {
     PacketBase packet;
     packet.setCoordinate(1231234567, 341234567);
@@ -10,7 +10,7 @@ DiverPosPacketList::DiverPosPacketList()
     append(packet);
 }
 
-bool DiverPosPacketList::insert(int position, PacketBase &packet)
+bool PacketBaseList::insert(int position, PacketBase &packet)
 {
     if (position < 0 && position > diverPosList.size())
     {
@@ -22,13 +22,13 @@ bool DiverPosPacketList::insert(int position, PacketBase &packet)
     return true;
 }
 
-bool DiverPosPacketList::append(PacketBase &packet)
+bool PacketBaseList::append(PacketBase &packet)
 {
     diverPosList.append(packet);
     return true;
 }
 
-bool DiverPosPacketList::remove(int position, int rows)
+bool PacketBaseList::remove(int position, int rows)
 {
     if (position < 0 || position + rows > diverPosList.size())
     {
@@ -39,12 +39,12 @@ bool DiverPosPacketList::remove(int position, int rows)
 
 }
 
-int DiverPosPacketList::size() const
+int PacketBaseList::size() const
 {
     return diverPosList.size();
 }
 
-PacketBase DiverPosPacketList::at(int i) const
+PacketBase PacketBaseList::at(int i) const
 {
     if (i < 0 || i > diverPosList.size())
     {

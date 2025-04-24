@@ -1,7 +1,7 @@
 #ifndef DIVERPOSPACKETMODEL_H
 #define DIVERPOSPACKETMODEL_H
 
-#include "diverpospacketlist.h"
+#include "packetbaselist.h"
 #include <QAbstractTableModel>
 #include <QFile>
 #include <QFileInfo>
@@ -35,11 +35,11 @@ public:
     bool removeAllRows();
 
 
-private:
+protected:
     bool readFromFile(QString path);
     bool writeToFile(QString path);
 
-    DiverPosPacketList packetList;
+    PacketBaseList packetList;
     PacketBase tempPacket;
 
     const static int COLUMN_NUM = 8;

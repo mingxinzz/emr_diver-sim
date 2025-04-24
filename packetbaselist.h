@@ -1,13 +1,13 @@
-#ifndef DIVERPOSPACKETLIST_H
-#define DIVERPOSPACKETLIST_H
+#ifndef PACKETBASELIST_H
+#define PACKETBASELIST_H
 
 #include "packetbase.h"
 #include <QVector>
 
-class DiverPosPacketList
+class PacketBaseList
 {
 public:
-    DiverPosPacketList();
+    PacketBaseList();
 
     bool insert(int position, PacketBase &packet);
     bool append(PacketBase &packet);
@@ -21,4 +21,4 @@ private:
     QVector<PacketBase> diverPosList;
 };
 
-#endif // DIVERPOSPACKETLIST_H
+#endif // PACKETBASELIST_H

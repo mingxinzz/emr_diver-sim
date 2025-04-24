@@ -7,17 +7,28 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    loadMenu = new QMenu(ui->importDiverDataPushButton);
-    loadDirAction = new QAction(tr("导入目录"), loadMenu);
-    loadFileAction = new QAction(tr("导入文件"), loadMenu);
+    loadDiverMenu = new QMenu(ui->importDiverDataPushButton);
+    loadDiverDirAction = new QAction(tr("导入目录"), loadDiverMenu);
+    loadDiverFileAction = new QAction(tr("导入文件"), loadDiverMenu);
 
-    loadMenu->addAction(loadDirAction);
-    loadMenu->addAction(loadFileAction);
+    loadRovMenu = new QMenu(ui->importRovDataPushButton);
+    loadRovDirAction = new QAction(tr("导入目录"), loadRovMenu);
+    loadRovFileAction = new QAction(tr("导入文件"), loadRovMenu);
 
-    connect(loadDirAction, &QAction::triggered, this, &MainWindow::loadDiverPosPacketFromDir);
-    connect(loadFileAction, &QAction::triggered, this, &MainWindow::loadDiverPosPacketFromFile);
+    loadDiverMenu->addAction(loadDiverDirAction);
+    loadDiverMenu->addAction(loadDiverFileAction);
 
-    ui->importDiverDataPushButton->setMenu(loadMenu);
+    loadRovMenu->addAction(loadRovDirAction);
+    loadRovMenu->addAction(loadRovFileAction);
+
+    connect(loadDiverDirAction, &QAction::triggered, this, &MainWindow::loadDiverPosPacketFromDir);
+    connect(loadDiverFileAction, &QAction::triggered, this, &MainWindow::loadDiverPosPacketFromFile);
+
+    connect(loadRovDirAction, &QAction::triggered, this, &MainWindow::loadRovPosPacketFromDir);
+    connect(loadRovFileAction, &QAction::triggered, this, &MainWindow::loadRovPosPacketFromFile);
+
+    ui->importDiverDataPushButton->setMenu(loadDiverMenu);
+    ui->importRovDataPushButton->setMenu(loadRovMenu);
 
     server = new UdpServer(this);
     client = new UdpClient(this);
@@ -56,6 +67,19 @@ void MainWindow::initPacketsListTableView()
     ui->diverPosPacketTableView->setColumnWidth(1, 60);
     ui->diverPosPacketTableView->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
 
+    rovPosPacketModel = new RovPosPacketModel(this);
+    // diverPosPacketModel->openFile("./config/packetlist.json");
+
+    ui->rovPosPacketTableView->setModel(rovPosPacketModel);
+
+    ui->rovPosPacketTableView->setSelectionMode(QAbstractItemView::SingleSelection);
+    ui->rovPosPacketTableView->setSelectionBehavior(QAbstractItemView::SelectRows);
+
+    ui->rovPosPacketTableView->setColumnWidth(0, 30);
+    ui->rovPosPacketTableView->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Fixed);
+
+    ui->rovPosPacketTableView->setColumnWidth(1, 60);
+    ui->rovPosPacketTableView->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
 }
 
 void MainWindow::on_ClearDiverDataPushButton_clicked()
@@ -101,12 +125,64 @@ void MainWindow::loadDiverPosPacketFromFile()
     }
 }
 
+void MainWindow::loadRovPosPacketFromDir()
+{
+    QString path = QFileDialog::getExistingDirectory(this, tr("选择文件夹"));
+    if (rovPosPacketModel->load(path)) {
+        statusBar()->showMessage(tr("成功导入ROV轨迹报文."), 0);
+    }
+}
+
+void MainWindow::loadRovPosPacketFromFile()
+{
+    QStringList fileNames = QFileDialog::getOpenFileNames(this, tr("选择ROV轨迹文件"), "", "DATs (*.dat)");
+    if (rovPosPacketModel->load(fileNames)) {
+        statusBar()->showMessage(tr("成功导入ROV轨迹报文."), 0);
+    }
+}
+
 void MainWindow::on_saveDiverDataPushButton_clicked()
 {
     QString path = QFileDialog::getExistingDirectory(this, tr("保存蛙人轨迹报文"));
 
     if (diverPosPacketModel->save(path)) {
         statusBar()->showMessage(tr("成功保存蛙人轨迹报文."), 0);
+    }
+}
+
+void MainWindow::on_rovNumLineEdit_textChanged(const QString &arg1)
+{
+    ui->updateRovDataPushButton->setEnabled(!arg1.isEmpty());
+}
+
+
+void MainWindow::on_updateRovDataPushButton_clicked()
+{
+    int rovNum = ui->rovNumLineEdit->text().toInt();
+    int total = ui->rovPacketNumComboBox->currentText().toInt();
+
+    for (int i = 0; i < rovNum; ++i) {
+        PacketBase packet;
+        packet.setCoordinate((i+1)*PacketBase::BASE_METRIC, (i+1)*PacketBase::BASE_METRIC);
+        packet.setDepth((i+1)*PacketBase::DEPTH_METRIC);
+        packet.setId(i);
+        packet.setTotal(total);
+
+        rovPosPacketModel->appendRow(packet);
+    }
+}
+
+void MainWindow::on_clearRovDataPushButton_clicked()
+{
+    rovPosPacketModel->removeAllRows();
+}
+
+void MainWindow::on_saveRovDataPushButton_clicked()
+{
+    QString path = QFileDialog::getExistingDirectory(this, tr("保存Rov轨迹报文"));
+
+    if (rovPosPacketModel->save(path)) {
+        statusBar()->showMessage(tr("成功保存Rov轨迹报文."), 0);
     }
 }
 
