@@ -143,6 +143,14 @@ int PacketBase::getInterval() const
     return interval;
 }
 
+const QByteArray PacketBase::getRawData() const
+{
+    QByteArray byteArray;
+    byteArray.setRawData((const char *)rawData, PACKET_LENGTH);
+
+    return byteArray;
+}
+
 void PacketBase::resetData()
 {
     memset(rawData, 0, PACKET_LENGTH);

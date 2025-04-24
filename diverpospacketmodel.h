@@ -3,6 +3,9 @@
 
 #include "diverpospacketlist.h"
 #include <QAbstractTableModel>
+#include <QFile>
+#include <QFileInfo>
+#include <QDir>
 
 class DiverPosPacketModel : public QAbstractTableModel
 {
@@ -21,7 +24,9 @@ public:
 
     Qt::ItemFlags flags(const QModelIndex &index) const override;
 
-    bool openFile(QString filePath);
+    bool load(QString path);
+    bool load(QStringList fileNames);
+    bool save(QString path = nullptr);
 
     bool removeRows(int position, int rows, const QModelIndex &parent) override;
     bool insertRows(int position, int rows, const QModelIndex &parent) override;
@@ -29,9 +34,11 @@ public:
 
     bool removeAllRows();
 
-    bool saveFile(QString filePath = nullptr);
 
 private:
+    bool readFromFile(QString path);
+    bool writeToFile(QString path);
+
     DiverPosPacketList packetList;
     PacketBase tempPacket;
 

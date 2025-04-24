@@ -70,7 +70,11 @@ public:
 
     int getInterval() const;
 
+    const QByteArray getRawData() const;
+
     void resetData();
+
+    QString toHexString();
 
 protected:
 
@@ -107,7 +111,6 @@ private:
     bool isValidCoord(UINT longitude, UINT latitude);
     bool isValidDepth(SHORT depth);
 
-    QString toHexString();
 };
 
 #endif // PACKETBASE_H

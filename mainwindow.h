@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QFileDialog>
 
 #include "udpclient.h"
 #include "udpserver.h"
@@ -28,14 +29,24 @@ private slots:
 
     void on_updateDiverDataPushButton_clicked();
 
+    void loadDiverPosPacketFromDir();
+    void loadDiverPosPacketFromFile();
+
+    void on_saveDiverDataPushButton_clicked();
+
 private:
     void initPacketsListTableView();
 
     Ui::MainWindow *ui;
 
+    QMenu *loadMenu;
+    QAction *loadDirAction;
+    QAction *loadFileAction;
+
     UdpServer *server;
     UdpClient *client;
 
     DiverPosPacketModel *diverPosPacketModel;
+
 };
 #endif // MAINWINDOW_H

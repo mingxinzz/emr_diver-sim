@@ -163,6 +163,88 @@ Qt::ItemFlags DiverPosPacketModel::flags(const QModelIndex &index) const
     return flags;
 }
 
+bool DiverPosPacketModel::load(QString path)
+{
+    QDir dir(path);
+    QStringList filter;
+    filter.append("*.dat");
+
+    QStringList fileNames = dir.entryList(filter, QDir::Files);
+
+    for (int i = 0; i < fileNames.length(); ++i) {
+        fileNames[i] = path + QDir::separator() + fileNames[i];
+    }
+
+    return load(fileNames);
+}
+
+bool DiverPosPacketModel::load(QStringList fileNames)
+{
+    QString fileName;
+
+    qDebug() << "Load packets from: " << fileNames;
+
+    foreach(fileName, fileNames) {
+        if (QFileInfo::exists(fileName)) {
+            readFromFile(fileName);
+        }
+    }
+
+    return true;
+}
+
+bool DiverPosPacketModel::readFromFile(QString path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+
+    QByteArray data = file.readAll();
+
+    PacketBase packet;
+    packet.decode(data);
+    appendRow(packet);
+
+    return true;
+}
+
+bool DiverPosPacketModel::writeToFile(QString path)
+{
+    QString filePrefix = "Diver-";
+    QString fileSuffix = ".dat";
+
+
+    for(int i = 0; i < packetList.size(); ++i) {
+        PacketBase packet = packetList.at(i);
+        packet.encode();
+
+        QDateTime currentDateTime = QDateTime::currentDateTime();
+        // QString timestamp = currentDateTime.toString("-yyyyMMddhhmmsszzz");
+        // QString fileName = filePrefix + packet.toHexString() + timestamp + fileSuffix;
+        QString fileName = filePrefix + packet.toHexString() + QString("-%1").arg(i) + fileSuffix;
+
+        fileName = path + QDir::separator() + fileName;
+
+        QFile file(fileName);
+        if (!file.open(QIODevice::ReadWrite)) {
+            continue;
+        }
+
+        file.write(packet.getRawData());
+        file.close();
+    }
+
+
+    return true;
+
+}
+
+bool DiverPosPacketModel::save(QString dir)
+{
+    return writeToFile(dir);
+}
+
 bool DiverPosPacketModel::removeRows(int position, int rows, const QModelIndex &parent)
 {
     /*
@@ -194,10 +276,10 @@ bool DiverPosPacketModel::appendRow(PacketBase &packet)
     tempPacket = packet;
     int row = packetList.size();
     return insertRow(row);
-
 }
 
 bool DiverPosPacketModel::removeAllRows()
 {
     return removeRows(0, packetList.size(), QModelIndex());
 }
+
