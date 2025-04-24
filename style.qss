@@ -1,0 +1,215 @@
+*{
+    font: 12pt "方正宋体S-超大字符集";
+    color: rgb(255, 255, 255);
+    background-color: rgb(36, 41, 47);
+}
+
+QWidget#centrialwidget, #wid_menuBar, #widget_funArea, #widget_main_plotStatusArea
+{
+    background-color: rgb(20, 23, 29);
+}
+
+QWidget#wid_title
+{
+    background-color: rgb(31, 139, 228);
+}
+
+QLabel#label_messageEditTitle, #label_packetTreeTitle, #label_packetsListTitle, #lab_statusTitle, #jcbInstanceFileNameLabel, #jcbItemNameLabel
+{
+    background-color: rgb(51, 60, 71);
+    color: rgb(8, 177, 250);
+    min-height: 22px;
+}
+
+QLabel#packetDispachedLabel_1,  #packetDispachedLabel_2, #packetDispachedLabel_3, #packetDispachedLabel_4
+{
+    background-color: rgb(51, 60, 71);
+    color: rgb(8, 177, 250);
+    min-height: 22px;
+}
+
+QCheckBox#packetRecvSaveCheckBox, #packetSentSaveCheckBox
+{
+    background-color: rgb(51, 60, 71);
+}
+
+QWidget#packetDispachedFilterContainer
+{
+    background-color: rgb(51, 60, 71);
+    color: rgb(8, 177, 250);
+    min-height: 22px;
+}
+
+QDateTimeEdit
+{
+    border: 1px solid;
+}
+
+QLabel#lab_statusTitle
+{
+    background-color: rgb(32, 74, 135);
+    color: rgb(8, 177, 250);
+}
+
+QGroupBox
+{
+    background-color: rgb(32, 41, 47);
+    border: 1px solid gray;
+    margin-top:0.5em;
+}
+
+QGroupBox::title
+{
+    font: 13pt "方正宋体S-超大字符集";
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 3px 0 3px;
+}
+
+QHeaderView::section
+{
+    background-color: rgb(60, 72, 86);
+}
+
+QPushButton
+{
+    background-color: rgb(10, 119, 183);
+    min-height: 25px;
+    max-height: 30px;
+}
+
+QPushButton:disabled
+{
+    color: rgb(214, 214, 214);
+    background-color: rgb(128, 128, 128);
+}
+
+QPushButton:hover
+{
+    background-color: rgb(15, 139, 233);
+}
+
+QTableView, QTableWidget
+{
+    alternate-background-color: rgb(90, 90, 90);
+}
+
+QTableWidget::item
+{
+    text-algin: center;
+    font: 12pt "方正宋体S-超大字符集";
+    color: rgb(219, 219, 219);
+}
+
+QTableWidget::item:selected
+{
+    font: 12pt "方正宋体S-超大字符集";
+    background-color: rgb(48, 140, 198);
+}
+
+QHeaderView::selection
+{
+    min-width: 40px;
+    min-height: 40px;
+    font: 12pt "方正宋体S-超大字符集";
+    color: rgb(255, 255, 255);
+}
+
+QTreeView::item
+{
+    padding: 4px;
+}
+
+QTreeView#packetEditTreeView::branch:!has-siblings:open,
+QTreeView#packetEditTreeView::branch:has-siblings:open
+{
+    border-image: none;
+    image: url(":/img/icon_collpase@1x");
+}
+
+QTreeView#packetEditTreeView::branch:has-children:closed
+{
+    border-image: none;
+    image: url(":/img/icon_expanded@1x");
+}
+
+QLineEdit#packetSearchLineEdit
+{
+    border: 1px solid gray;
+    border-radius: 5px;
+    min-height: 25px;
+    max-height: 30px;
+}
+
+QCheckBox::indicator:unchecked
+{
+    image:url(":/img/icon_unchecked@1x");
+}
+
+QCheckBox::indicator:unchecked:hover
+{
+    image:url(":/img/icon_unchecked_hover@1x");
+}
+
+QCheckBox::indicator:unchecked:pressed
+{
+    image:url(":/img/icon_unchecked_pressed@1x");
+}
+
+QCheckBox::indicator:checked
+{
+    image:url(":/img/icon_checked@1x");
+}
+
+QCheckBox::indicator:checked:hover
+{
+    image:url(":/img/icon_checked_hover@1x");
+}
+
+QCheckBox::indicator:checked:pressed
+{
+    image:url(":/img/icon_checked_pressed@1x");
+}
+
+QTextEdit
+{
+    color: rgb(0, 0, 0);
+    background-color: rgb(230, 230, 230);
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+QTabWidget::pane
+{
+    background:transparent;
+}
+
+QTabBar::tab {
+        background: transparent;
+        background-color: rgb(51, 60, 71);
+        border: 0px solid transparent;
+        border-bottom: 2px solid transparent;
+        color: rgb(8, 177, 250);
+        padding-left: 10px;
+        height: 25px;
+        padding-right: 10px;
+        padding-top: 3px;
+        padding-bottom: 3px;
+}
+
+QTabBar::tab:hover {
+        background-color: transparent;
+        border: 0px solid transparent;
+        border-bottom: 2px solid rgb(8, 177, 250);
+        color: #AFBDC4;
+}
+
+QTabBar::tab:selected {
+        background-color: rgb(51, 60, 71);
+        border: 0px solid transparent;
+        border-top: none;
+        border-bottom: 2px solid rgb(8, 177, 250);
+        color: #FFFFFF;
+}

@@ -5,6 +5,8 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
 
 qt_standard_project_setup()
 
+set(CMAKE_AUTORCC ON)
+
 qt_add_executable(diver-sim
     WIN32 MACOSX_BUNDLE
     main.cpp
@@ -22,6 +24,7 @@ qt_add_executable(diver-sim
     diverpospacketmodel.h diverpospacketmodel.cpp
 
     rovpospacketmodel.h rovpospacketmodel.cpp
+    rc.qrc
 )
 
 target_link_libraries(diver-sim

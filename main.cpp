@@ -7,6 +7,19 @@ int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
     MainWindow w;
+
+    QFile styleFile(":/qss/style.qss");
+
+    if (styleFile.open(QIODevice::ReadOnly))
+    {
+        QString style = styleFile.readAll();
+        w.setStyleSheet(style);
+    }
+    else
+    {
+        qDebug() << "Failed to load style.qss file";
+    }
+
     w.show();
 
     PacketBaseTester tester;
